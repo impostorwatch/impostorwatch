@@ -1,0 +1,4 @@
+/impostorwatch
+/bin/
+*.out
+.env
