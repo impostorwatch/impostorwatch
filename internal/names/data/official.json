@@ -1,0 +1,16 @@
+{
+  "ecosystem": "npm",
+  "packages": [
+    {"name": "@stellar/stellar-sdk", "source": "https://github.com/stellar/js-stellar-sdk"},
+    {"name": "@stellar/stellar-base", "source": "https://github.com/stellar/js-stellar-base"},
+    {"name": "@stellar/js-xdr", "source": "https://github.com/stellar/js-xdr"},
+    {"name": "@stellar/freighter-api", "source": "https://github.com/stellar/freighter"},
+    {"name": "@stellar/design-system", "source": "https://github.com/stellar/stellar-design-system", "generic": true},
+    {"name": "@creit.tech/stellar-wallets-kit", "source": "https://github.com/Creit-Tech/Stellar-Wallets-Kit"},
+    {"name": "passkey-kit", "source": "https://github.com/stellar/passkey-kit"},
+    {"name": "stellar-sdk", "source": "https://github.com/stellar/js-stellar-sdk"},
+    {"name": "stellar-base", "source": "https://github.com/stellar/js-stellar-base"},
+    {"name": "js-xdr", "source": "https://github.com/stellar/js-xdr"},
+    {"name": "soroban-client", "source": "https://github.com/stellar/js-soroban-client"}
+  ]
+}
