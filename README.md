@@ -2,9 +2,9 @@
 
 **Finds lookalike packages that imitate official Stellar packages, before a developer installs one.**
 
-![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/impostorwatch/impostorwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/impostorwatch/impostorwatch/actions/workflows/ci.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-> **Status:** the first version works for npm. It checks names on demand from the command line. There is no website, schedule or alert yet. Not published as a release.
+> **Status:** the first version works for npm. It checks names on demand from the command line. The [website](https://github.com/impostorwatch/web) and [alerts](https://github.com/impostorwatch/alerts) are built but not running anywhere, and there is no schedule yet. Not published as a release.
 
 ## Contents
 
@@ -25,6 +25,14 @@ A name like that can be predicted. Nobody has to wait for a victim to find it.
 - **It never installs or downloads a package.** It reads only public descriptions.
 - **It does not guess about intent.** "Known malicious" appears only when OSV lists the package.
 - **It never hides a failed check.** If npm or OSV does not answer, the result is "unknown", not "fine".
+
+## Who it is for
+
+| Person | Question it answers |
+|---|---|
+| Developer | Is this the real Stellar package, or a name that looks like it? |
+| Maintainer of an official package | Is somebody using a name close to ours? |
+| Security team | Which lookalike names exist today, and is any listed as malware? |
 
 ## Quick start
 
@@ -115,7 +123,7 @@ flowchart LR
 |---|---|
 | Six name rules for npm | Rust, Go and Python packages |
 | Checking against OSV | Lookalike characters and neighbouring keys |
-| Text and JSON output | Scheduled scans and alerts |
+| Text and JSON output | Scheduled scans, which the alerts need |
 | Offline sample data | Noticing when an official package adds an install script |
 
 ## Project structure
@@ -132,6 +140,8 @@ internal/sample/     saved answers for offline use and tests
 ```
 
 The code uses only Go's standard library, so there is no dependency to trust.
+
+[docs/architecture.md](docs/architecture.md) explains how the parts work together, what happens when something fails, and which files to change for common tasks.
 
 ## Tests
 

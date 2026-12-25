@@ -18,6 +18,8 @@ Both work without a key. Run `gofmt -w .` and `go vet ./...` before you push.
 - **Add a name rule:** add it to `variants` in `internal/names/generate.go`, give it a `Rule` name, and add a case to `TestGenerateRules`.
 - **Add an official package:** edit `internal/names/data/official.json`. Link the source repository in the pull request and show that its owner publishes the package. Mark it `generic` if its name says nothing about Stellar.
 
+Then read [docs/architecture.md](docs/architecture.md). It shows which files to change for common tasks.
+
 ## Pick an issue
 
 1. Choose an open issue that is not assigned and does not depend on an unfinished one.
