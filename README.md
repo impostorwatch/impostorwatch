@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/impostorwatch/impostorwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/impostorwatch/impostorwatch/actions/workflows/ci.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-> **Status:** the first version works for npm. It checks names on demand from the command line. The [website](https://github.com/impostorwatch/web) and [alerts](https://github.com/impostorwatch/alerts) are built but not running anywhere, and there is no schedule yet. Not published as a release.
+> **Status:** the first version works for npm. It checks names on demand from the command line. The results are online at **[impostorwatch.github.io/web](https://impostorwatch.github.io/web/)**, renewed every day. The [alerts](https://github.com/impostorwatch/alerts) are built but not running anywhere. Not published as a release.
 
 ## Contents
 
@@ -123,7 +123,7 @@ flowchart LR
 |---|---|
 | Six name rules for npm | Rust, Go and Python packages |
 | Checking against OSV | Lookalike characters and neighbouring keys |
-| Text and JSON output | Scheduled scans, which the alerts need |
+| Text and JSON output | Alerts that run by themselves |
 | Offline sample data | Noticing when an official package adds an install script |
 
 ## Project structure
