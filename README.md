@@ -2,7 +2,7 @@
 
 **Finds lookalike packages that imitate official Stellar packages, before a developer installs one.**
 
-[![CI](https://github.com/impostorwatch/impostorwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/impostorwatch/impostorwatch/actions/workflows/ci.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/impostorwatch/impostorwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/impostorwatch/impostorwatch/actions/workflows/ci.yml) [![Malware check](https://github.com/impostorwatch/impostorwatch/actions/workflows/malware.yml/badge.svg)](https://github.com/impostorwatch/impostorwatch/actions/workflows/malware.yml) ![Status](https://img.shields.io/badge/status-early%20version-yellow.svg) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 > **Status:** the first version works for npm. It checks names on demand from the command line. The results are online at **[impostorwatch.github.io/web](https://impostorwatch.github.io/web/)**, renewed every day. The [alerts](https://github.com/impostorwatch/alerts) are built but not running anywhere. Not published as a release.
 
