@@ -1,0 +1,28 @@
+{
+  "name": "electorn",
+  "dist-tags": {
+    "latest": "0.0.1-security"
+  },
+  "maintainers": [
+    {
+      "name": "npm-employee",
+      "email": "employee@npmjs.com"
+    }
+  ],
+  "time": {
+    "created": "2020-10-01T16:30:27.452Z"
+  },
+  "versions": {
+    "0.0.1-security": {
+      "description": "security holding package",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/npm/security-holder.git"
+      },
+      "_npmUser": {
+        "name": "npm-employee",
+        "email": "employee@npmjs.com"
+      }
+    }
+  }
+}

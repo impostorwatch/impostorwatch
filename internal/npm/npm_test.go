@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 )
@@ -63,9 +64,48 @@ func TestLookupFailuresAreErrors(t *testing.T) {
 	}
 }
 
-func TestDecodeSecurityPlaceholder(t *testing.T) {
-	p, err := Decode(strings.NewReader(`{"name":"x","dist-tags":{"latest":"0.0.1-security"},"versions":{"0.0.1-security":{}}}`))
-	if err != nil || !p.Removed {
+// The files in testdata are real answers from npm, saved on 2026-12-25 and
+// shortened to the fields that matter here. The name of a person was replaced.
+func TestPlaceholders(t *testing.T) {
+	const npmOnly = `"maintainers":[{"name":"npm"}]`
+	doc := func(maintainers, version string) string {
+		return `{"name":"x",` + maintainers + `,"dist-tags":{"latest":"0.0.1-security"},"versions":{"0.0.1-security":` + version + `}}`
+	}
+	copied := `"description":"security holding package","repository":"npm/security-holder"`
+	for name, c := range map[string]struct {
+		doc     string
+		removed bool
+	}{
+		"real, stelar-sdk":            {file(t, "stelar-sdk"), true},
+		"real, by an employee of npm": {file(t, "electorn"), false},
+		"copied by somebody else": {doc(`"maintainers":[{"name":"eve","email":"npm@npmjs.com"}]`,
+			`{"_npmUser":{"name":"eve","email":"npm@npmjs.com"},`+copied+`}`), false},
+		"publisher in other letters":     {doc(npmOnly, `{"_npmUser":{"name":"eve"},"_NPMUSER":{"name":"npm"}}`), false},
+		"name in other letters":          {doc(npmOnly, `{"_npmUser":{"name":"eve","NAME":"npm"}}`), false},
+		"somebody else controls it too":  {doc(`"maintainers":[{"name":"npm"},{"name":"eve"}]`, `{"_npmUser":{"name":"npm"}}`), false},
+		"npm controls it, eve published": {doc(npmOnly, `{"_npmUser":{"name":"eve"}}`), false},
+		"nobody is named":                {doc(`"maintainers":[]`, `{}`), false},
+		"an older shape":                 {doc(`"maintainers":["npm <npm@npmjs.com>"]`, `{"_npmUser":"npm"}`), false},
+	} {
+		p, err := Decode(strings.NewReader(c.doc))
+		if err != nil || p.Removed != c.removed || p.UnprovenPlaceholder == c.removed {
+			t.Errorf("%s: got %+v, %v", name, p, err)
+		}
+	}
+}
+
+func file(t *testing.T, name string) string {
+	t.Helper()
+	data, err := os.ReadFile("testdata/" + name + ".json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(data)
+}
+
+func TestAPackageCannotHideItsScripts(t *testing.T) {
+	p, err := Decode(strings.NewReader(`{"name":"x","dist-tags":{"latest":"1.0.0"},"versions":{"1.0.0":{"scripts":{"postinstall":"x"},"Scripts":null}}}`))
+	if err != nil || len(p.InstallScripts) != 1 {
 		t.Errorf("got %+v, %v", p, err)
 	}
 }

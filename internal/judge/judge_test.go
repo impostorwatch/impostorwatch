@@ -2,6 +2,7 @@ package judge
 
 import (
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/impostorwatch/impostorwatch/internal/names"
@@ -33,5 +34,19 @@ func TestJudge(t *testing.T) {
 				t.Errorf("verdict = %q, want %q", got.Verdict, tt.want)
 			}
 		})
+	}
+}
+
+// A malware listing counts for a placeholder too, and an unproven one must not
+// be described as removed by npm.
+func TestPlaceholderReasons(t *testing.T) {
+	const removed = "npm has replaced it"
+	real := Judge(Evidence{Package: &npm.Package{Removed: true}, Advisories: []string{"MAL-1"}})
+	if real.Verdict != KnownMalicious || !strings.Contains(strings.Join(real.Reasons, "\n"), removed) {
+		t.Errorf("got %+v", real)
+	}
+	fake := Judge(Evidence{Package: &npm.Package{UnprovenPlaceholder: true}, Advisories: []string{"MAL-1"}})
+	if text := strings.Join(fake.Reasons, "\n"); fake.Verdict != KnownMalicious || strings.Contains(text, removed) || !strings.Contains(text, "nothing proves") {
+		t.Errorf("got %+v", fake)
 	}
 }

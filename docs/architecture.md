@@ -61,6 +61,7 @@ Exit codes: `0` nothing known to be malicious, `1` at least one package is liste
 
 - Only `judge.Judge` decides what the tool says about somebody's package.
 - "Looks similar" is about the name. The tool never guesses about the author.
+- What an author can write is never proof. A version name, a description and a repository can all be copied, and field names are read exactly as npm writes them.
 - No package is ever downloaded or installed, only its public description.
 - An official name is never reported as a lookalike of another one.
 

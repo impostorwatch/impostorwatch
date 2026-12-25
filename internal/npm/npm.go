@@ -32,6 +32,9 @@ type Package struct {
 	InstallScripts []string `json:"install_scripts,omitempty"`
 	// Removed is true when npm took the package down and left a placeholder.
 	Removed bool `json:"removed,omitempty"`
+	// UnprovenPlaceholder is true when the version is named like such a
+	// placeholder, but nothing shows that it comes from npm.
+	UnprovenPlaceholder bool `json:"unproven_placeholder,omitempty"`
 }
 
 // Client talks to a registry. The zero value uses the public one.
@@ -77,12 +80,14 @@ func (c Client) Lookup(ctx context.Context, name string) (*Package, error) {
 // were all unpublished, because nobody can install it.
 func Decode(r io.Reader) (*Package, error) {
 	var doc struct {
-		Name     string                     `json:"name"`
-		DistTags map[string]string          `json:"dist-tags"`
-		Time     map[string]json.RawMessage `json:"time"`
-		Versions map[string]struct {
-			Scripts map[string]any `json:"scripts"`
-		} `json:"versions"`
+		Name        string                     `json:"name"`
+		DistTags    map[string]string          `json:"dist-tags"`
+		Time        map[string]json.RawMessage `json:"time"`
+		Maintainers json.RawMessage            `json:"maintainers"`
+		// The fields of a version are kept by their exact names. They include
+		// whatever the author wrote in package.json, and Go would otherwise
+		// take "Scripts" for "scripts" and let the author replace a real field.
+		Versions map[string]map[string]json.RawMessage `json:"versions"`
 	}
 	if err := json.NewDecoder(r).Decode(&doc); err != nil {
 		return nil, fmt.Errorf("read npm document: %w", err)
@@ -96,12 +101,23 @@ func Decode(r io.Reader) (*Package, error) {
 		// A missing or odd date is not worth failing a scan for.
 		_ = json.Unmarshal(raw, &p.Created)
 	}
-	p.Removed = strings.HasSuffix(p.Latest, "-security")
+	if strings.HasSuffix(p.Latest, "-security") {
+		p.Removed = byNPM(doc.Versions[p.Latest]["_npmUser"]) && onlyNPM(doc.Maintainers)
+		p.UnprovenPlaceholder = !p.Removed
+	}
 
 	found := map[string]bool{}
-	for _, v := range doc.Versions {
+	for number, v := range doc.Versions {
+		raw, ok := v["scripts"]
+		if !ok {
+			continue
+		}
+		var scripts map[string]json.RawMessage
+		if err := json.Unmarshal(raw, &scripts); err != nil {
+			return nil, fmt.Errorf("read npm document: scripts of version %s: %w", number, err)
+		}
 		for _, hook := range []string{"preinstall", "install", "postinstall"} {
-			if _, ok := v.Scripts[hook]; ok {
+			if _, ok := scripts[hook]; ok {
 				found[hook] = true
 			}
 		}
@@ -111,4 +127,31 @@ func Decode(r io.Reader) (*Package, error) {
 	}
 	sort.Strings(p.InstallScripts)
 	return p, nil
+}
+
+// npmAccount is the account that npm itself uses for its placeholders.
+//
+// A version number, a description and a repository are written by the author, so
+// all of them can be copied. A user name on npm belongs to one account. The
+// registry names the account that published a version, and lists the accounts
+// that control the package. Both must be npm's. One alone is not enough: npm
+// can take over a package whose last version somebody else published.
+//
+// Some old placeholders were published by npm's employees under their own
+// names. We do not list those people, because they can leave npm and keep the
+// account. Such a placeholder is reported as unproven.
+const npmAccount = "npm"
+
+func byNPM(raw json.RawMessage) bool {
+	var user map[string]json.RawMessage
+	if json.Unmarshal(raw, &user) != nil {
+		return false // no answer, or one in an unknown shape, proves nothing
+	}
+	var name string
+	return json.Unmarshal(user["name"], &name) == nil && name == npmAccount
+}
+
+func onlyNPM(raw json.RawMessage) bool {
+	var users []json.RawMessage
+	return json.Unmarshal(raw, &users) == nil && len(users) == 1 && byNPM(users[0])
 }

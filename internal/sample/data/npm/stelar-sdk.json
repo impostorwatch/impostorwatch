@@ -3,15 +3,30 @@
   "dist-tags": {
     "latest": "0.0.1-security"
   },
+  "maintainers": [
+    {
+      "name": "npm",
+      "email": "npm@npmjs.com"
+    }
+  ],
   "time": {
     "created": "2026-11-12T15:43:28.079Z"
   },
   "versions": {
     "0.0.0-stage": {
-      "scripts": {}
+      "description": "Temporary package placeholder for staged publishing",
+      "_npmUser": {
+        "name": "npm",
+        "email": "npm@npmjs.com"
+      }
     },
     "0.0.1-security": {
-      "scripts": {}
+      "description": "security holding package",
+      "repository": "npm/security-holder",
+      "_npmUser": {
+        "name": "npm",
+        "email": "npm@npmjs.com"
+      }
     }
   }
 }

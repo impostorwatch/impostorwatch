@@ -58,7 +58,7 @@ stellar-wallet-kit: looks similar
   - first published 2026-01-07
 ```
 
-The date for `stelar-sdk` belongs to npm's placeholder, not to the original attack. `stellar-wallet-kit` is a separate wallet project. Nothing suspicious was found in it, and it is shown because its name is close.
+The date for `stelar-sdk` belongs to npm's placeholder, not to the original attack. The tool says that npm replaced a package only if npm's own account published the placeholder and is the only one in control, because anybody can copy the version name. `stellar-wallet-kit` is a separate wallet project. Nothing suspicious was found in it, and it is shown because its name is close.
 
 ### Commands
 

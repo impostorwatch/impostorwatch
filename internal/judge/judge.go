@@ -88,6 +88,9 @@ func reasons(e Evidence) []string {
 		if p.Removed {
 			out = append(out, "npm has replaced it with a security placeholder")
 		}
+		if p.UnprovenPlaceholder {
+			out = append(out, "its version is named like a security placeholder, but nothing proves that npm put it there")
+		}
 		if len(p.InstallScripts) > 0 {
 			out = append(out, "runs code during install: "+strings.Join(p.InstallScripts, ", "))
 		}
